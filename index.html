@@ -9,8 +9,7 @@
   :root{
     --bg:#f5f7fa; --card:#fff; --line:#e4ebf3; --line2:#eef3f9;
     --text:#1b2430; --sub:#6b7c8f; --accent:#1485ee; --accent-dk:#0d63b3;
-    --soft:#eaf4ff; --warn-bg:#fff8ec; --warn-line:#f3dcb4; --warn:#9a6212;
-    --ok:#128a4a;
+    --soft:#eaf4ff; --red-bg:#fff4f2; --red-line:#f5cfc7; --red:#b3391f;
   }
   *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
   html{-webkit-text-size-adjust:100%}
@@ -22,36 +21,30 @@
   }
   .wrap{max-width:680px;margin:0 auto;padding:0 16px}
 
-  /* 头部 */
   header{background:linear-gradient(160deg,#12507f 0%,#0d63b3 58%,#1485ee 100%);
          color:#fff;padding:calc(26px + env(safe-area-inset-top)) 16px 22px}
   header .wrap{padding:0}
   .kicker{font-size:12.5px;letter-spacing:.14em;opacity:.82;margin-bottom:8px}
   h1{font-size:23px;line-height:1.35;margin:0 0 8px;font-weight:700;letter-spacing:-.01em}
-  header p{margin:0;font-size:14px;opacity:.9;line-height:1.7}
+  header p{margin:0;font-size:14px;opacity:.92;line-height:1.7}
 
-  /* 单号说明 */
-  .idbox{background:var(--card);border-radius:14px;padding:14px 16px;margin:-14px 0 18px;
+  .idbox{background:var(--card);border-radius:14px;padding:13px 16px;margin:-14px 0 16px;
          box-shadow:0 3px 14px rgba(16,40,74,.10);position:relative}
-  .idbox .t{font-size:13px;color:var(--sub);margin:0 0 8px;font-weight:700}
-  .idrow{display:flex;gap:8px;align-items:baseline;font-size:14.2px;margin:4px 0;flex-wrap:wrap}
-  .code{font-family:Consolas,Menlo,monospace;font-size:13.2px;background:var(--soft);color:var(--accent-dk);
-        border-radius:5px;padding:1px 6px;font-weight:700;white-space:nowrap}
+  .idbox p{margin:0;font-size:14px;color:#3c4d60;line-height:1.8}
+  .code{font-family:Consolas,Menlo,monospace;font-size:12.6px;background:var(--soft);color:var(--accent-dk);
+        border-radius:4px;padding:0 5px;font-weight:700}
 
-  /* 分组导航 */
   nav{position:sticky;top:0;z-index:9;background:rgba(245,247,250,.96);backdrop-filter:blur(8px);
-      padding:8px 0 10px;margin:0 -16px 6px}
+      padding:8px 0 10px;margin:0 -16px 4px}
   .chips{display:flex;gap:7px;overflow-x:auto;padding:0 16px;scrollbar-width:none}
   .chips::-webkit-scrollbar{display:none}
   .chip{flex:0 0 auto;font-size:13px;color:#41556b;background:#fff;border:1px solid var(--line);
         border-radius:999px;padding:5px 12px;text-decoration:none;white-space:nowrap}
   .chip:active{background:var(--soft);border-color:#cfe3fa;color:var(--accent-dk)}
 
-  /* 分组 */
   section{margin:22px 0}
   h2{font-size:16.5px;margin:0 0 10px;display:flex;align-items:center;gap:8px;font-weight:700}
   h2::before{content:"";width:4px;height:16px;border-radius:2px;background:var(--accent);flex:0 0 auto}
-  h2 .n{font-size:12.5px;color:var(--sub);font-weight:400;margin-left:auto}
 
   details{background:var(--card);border:1px solid var(--line);border-radius:11px;
           margin-bottom:8px;overflow:hidden}
@@ -73,27 +66,23 @@
   .a ol,.a ul{margin:6px 0 9px;padding-left:20px}
   .a li{margin:3px 0}
 
-  /* 三选一 */
-  .pick{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:4px 0;margin-bottom:12px}
-  .pick .row{padding:11px 15px;border-bottom:1px solid var(--line2);font-size:14.6px}
+  .keyrule{background:var(--red-bg);border:1px solid var(--red-line);border-radius:12px;
+           padding:13px 15px;font-size:14.4px;color:#7a2a18;margin:0 0 10px;line-height:1.8}
+  .keyrule b{color:var(--red)}
+
+  .pick{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:4px 0;margin-bottom:10px}
+  .pick .row{padding:10px 15px;border-bottom:1px solid var(--line2);font-size:14.4px}
   .pick .row:last-child{border-bottom:none}
-  .pick .row b{display:block;font-size:15px;margin-bottom:2px}
+  .pick .row b{display:inline-block;min-width:84px;font-size:14.6px}
   .pick .row span{color:var(--sub);font-size:13.6px}
 
-  .warn{background:var(--warn-bg);border:1px solid var(--warn-line);border-radius:12px;
-        padding:13px 15px;font-size:14.2px;color:#6d4a12;margin:10px 0}
-  .warn b{color:var(--warn)}
   .cta{background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px;margin-top:22px}
   .cta .t{font-size:15.5px;font-weight:700;margin:0 0 6px}
   .cta p{margin:0;font-size:14.2px;color:#3c4d60}
-  .cta .step{display:flex;gap:10px;margin-top:10px;font-size:14px;color:#3c4d60}
-  .cta .step i{flex:0 0 22px;height:22px;border-radius:50%;background:var(--soft);color:var(--accent-dk);
-               font-style:normal;font-size:12.5px;font-weight:700;display:flex;align-items:center;
-               justify-content:center;margin-top:1px}
+  .cta .tel{margin-top:10px;font-size:13.4px;color:var(--sub)}
 
-  footer{margin-top:26px;padding-top:14px;border-top:1px solid var(--line);
-         font-size:12.6px;color:#8ea0b3;line-height:1.9}
-  footer b{color:#6b7c8f}
+  footer{margin-top:24px;padding-top:14px;border-top:1px solid var(--line);
+         font-size:12.4px;color:#8ea0b3;line-height:1.9}
 
   @media print{
     body{background:#fff}
@@ -111,83 +100,69 @@
   <div class="wrap">
     <div class="kicker">杭州乐链 · 香港退运</div>
     <h1>退货包裹常见问题</h1>
-    <p>包裹入香港仓之后怎么走、要多久、要准备什么，这里按最常问的顺序列好了。找不到答案，回钉钉问客服就行。</p>
+    <p>入仓后怎么走、要多久、要准备什么。查件把单号发钉钉就行。</p>
   </div>
 </header>
 
 <div class="wrap">
 
   <div class="idbox">
-    <p class="t">先认一下单号，查件时发这个就行</p>
-    <div class="idrow"><span class="code">AP</span><span>包裹入库单号，一个包裹一个，最常用</span></div>
-    <div class="idrow"><span class="code">LL</span><span>退运时生成的单号，和 AP 指向同一个包裹</span></div>
-    <div class="idrow"><span class="code">SF</span><span>出库后顺丰的单号，用来查国内派送</span></div>
-    <p class="note" style="margin:10px 0 0;font-size:13.2px;color:#6b7c8f">查件时把单号发到钉钉，客服会直接回你状态和下一步。</p>
+    <p>查件发 <span class="code">AP</span> 或 <span class="code">LL</span> 开头的单号，<span class="code">SF</span> 是出库后的顺丰单号。</p>
   </div>
 
   <nav>
     <div class="chips">
       <a class="chip" href="#s1">查件</a>
-      <a class="chip" href="#s2">三种处理方式</a>
+      <a class="chip" href="#s2">到仓后怎么选</a>
       <a class="chip" href="#s3">退运</a>
-      <a class="chip" href="#s4">销毁</a>
-      <a class="chip" href="#s5">自提</a>
-      <a class="chip" href="#s6">清关</a>
-      <a class="chip" href="#s7">改地址</a>
-      <a class="chip" href="#s8">费用</a>
-      <a class="chip" href="#s9">合作 / 开票</a>
+      <a class="chip" href="#s4">销毁 · 自提</a>
+      <a class="chip" href="#s5">清关</a>
+      <a class="chip" href="#s6">地址 · 费用</a>
     </div>
   </nav>
 
   <!-- 查件 -->
   <section id="s1">
-    <h2>查包裹到哪了</h2>
+    <h2>查件</h2>
     <details open>
-      <summary>我的包裹现在什么状态？</summary>
+      <summary>我的包裹到哪了？</summary>
       <div class="a">
-        <p>把 <b>AP</b> 或 <b>LL</b> 单号发到钉钉，客服会回你现在卡在哪一步、下一步该做什么。</p>
-        <p class="note">一次发一个单号最快。如果是整批货，把单号列出来一起发，客服会逐个回。</p>
+        <p>把 <b>AP</b> 或 <b>LL</b> 单号发到钉钉，客服回你现在卡在哪一步、下一步做什么。</p>
+        <p class="note">一次发一个单号最快；整批货就把单号列出来一起发。</p>
       </div>
     </details>
     <details>
-      <summary>为什么查不到我的单号？</summary>
+      <summary>查不到我的单号</summary>
       <div class="a">
-        <p>通常是这三种情况：</p>
-        <ol>
-          <li>包裹还在路上，<b>没入仓就没有 AP 单号</b>；</li>
-          <li>单号抄错了（AP 后面是 8 位以上数字）；</li>
-          <li>这单不是我们这边处理的。</li>
-        </ol>
-        <p>先核对一下单号，还是查不到就问客服。</p>
+        <p>三种情况：包裹还在路上（<b>没入仓就没有 AP 单号</b>）、单号抄错了、或者这单不是我们处理的。</p>
+        <p>核对一下单号，还是查不到就问客服。</p>
       </div>
     </details>
   </section>
 
-  <!-- 三种处理方式 -->
+  <!-- 到仓后怎么选 -->
   <section id="s2">
-    <h2>包裹到仓后，三选一 <span class="n">不确认就一直放着</span></h2>
+    <h2>到仓后怎么处理</h2>
     <div class="pick">
-      <div class="row"><b>① 退回内地</b><span>要付退运运费 + 上传收件人身份证</span></div>
-      <div class="row"><b>② 销毁</b><span>不收费、不可撤回，回复「确认销毁 + AP单号」</span></div>
-      <div class="row"><b>③ 自提</b><span>提前 1 个工作日预约，到香港仓取件</span></div>
+      <div class="row"><b>退回内地</b><span>付运费 + 上传收件人身份证</span></div>
+      <div class="row"><b>销毁</b><span>不收费，不可撤回</span></div>
+      <div class="row"><b>自提</b><span>提前 1 个工作日预约，到香港仓取</span></div>
+    </div>
+    <div class="keyrule">
+      <b>关键规则：</b>包裹入仓后 <b>14 天内没有确认账单</b>的，按<b>销毁</b>处理。销毁不可撤回，想退运或自提请尽早确认账单。
     </div>
     <details>
-      <summary>不确认会怎么样？默认销毁吗？</summary>
+      <summary>三种方式怎么选？</summary>
       <div class="a">
-        <p><b>不会默认销毁。</b>必须你明确确认，我们才处理。</p>
-        <p>没确认的包裹会一直放在香港仓，不会自动退、也不会自动销毁——所以想尽快处理就早点定下来。</p>
+        <p>看还要不要这批货：货值高还想卖 → <b>退回内地</b>；运费不划算 → <b>销毁</b>；人在香港或能安排人去 → <b>自提</b>，最快也最省。</p>
+        <p class="note">算不清就把单号和收货城市发客服，帮你估运费。</p>
       </div>
     </details>
     <details>
-      <summary>退运、销毁、自提，我该选哪个？</summary>
+      <summary>为什么还没人处理我的包裹？</summary>
       <div class="a">
-        <p>看你还要不要这批货：</p>
-        <ul>
-          <li><b>货值高、还想卖</b> → 退回内地，付运费换回来；</li>
-          <li><b>货值低、运费不划算</b> → 销毁，不收费但拿不回来了；</li>
-          <li><b>人在香港或能安排人去</b> → 自提，最快也最省。</li>
-        </ul>
-        <p class="note">算不清的话，把单号和你的心理预期发客服，我们帮你估一下运费。</p>
+        <p>多数是还差一步：<b>没确认处理方式</b>、<b>运费没付</b>、或者<b>身份证没上传</b>。</p>
+        <p>把单号发客服，一问就知道卡在哪。</p>
       </div>
     </details>
   </section>
@@ -196,228 +171,112 @@
   <section id="s3">
     <h2>退回内地</h2>
     <details>
-      <summary>退回内地要多久？</summary>
+      <summary>要多久？</summary>
       <div class="a">
-        <p>一般 <b>2-3 个工作日</b>安排出库，出库后顺丰 <b>3-5 天</b>到国内。</p>
+        <p>确认并付款后一般 <b>2-3 个工作日</b>安排出库，出库后顺丰 <b>3-5 天</b>到国内。</p>
         <p class="note">具体以仓库排期为准，旺季会慢一些。</p>
       </div>
     </details>
     <details>
-      <summary>什么时候能退回国内？为什么还没动静？</summary>
-      <div class="a">
-        <p>刚入仓的包裹要先<b>确认处理方式</b>（退运 / 销毁 / 自提），确认之后才排期出库。</p>
-        <p>如果一直没收到出库通知，多半是还差一步：运费没付，或者身份证没上传。把单号发客服，一问就知道卡在哪。</p>
-      </div>
-    </details>
-    <details>
-      <summary>退运是怎么操作的？</summary>
-      <div class="a">
-        <p>五步：</p>
-        <ol>
-          <li>包裹入香港仓，生成 AP 单号；</li>
-          <li>你确认走退运；</li>
-          <li>付退运运费；</li>
-          <li>仓库出库，安排顺丰；</li>
-          <li>顺丰退回内地，你上传收件人身份证，等清关派送。</li>
-        </ol>
-      </div>
-    </details>
-    <details>
-      <summary>退回内地需要准备什么资料？</summary>
+      <summary>要准备什么资料？</summary>
       <div class="a">
         <p>只需要<b>收件人身份证</b>，在顺丰发来的短信链接里上传正反面。</p>
-        <p>后续如果海关还要别的资料，顺丰会再发短信通知你。</p>
+        <p class="note">链接有时会进垃圾短信，没收到让收件人查一下拦截记录。</p>
       </div>
     </details>
     <details>
       <summary>为什么会收两次运费？</summary>
       <div class="a">
-        <p>退运回内地是一次发货；如果包裹清关失败被退回香港仓，再寄出去就是<b>第二次发货</b>，顺丰会再收一次运费。</p>
-        <p>想避免这种情况，收件人身份证和申报信息一定要一次填对。</p>
+        <p>退运回内地是一次发货；清关失败被退回香港仓后<b>再寄一次</b>就是第二次发货，顺丰会再收一次。</p>
+        <p>身份证和申报信息一次填对，就能避免。</p>
       </div>
     </details>
   </section>
 
-  <!-- 销毁 -->
+  <!-- 销毁 · 自提 -->
   <section id="s4">
-    <h2>销毁</h2>
+    <h2>销毁 · 自提</h2>
     <details>
       <summary>怎么申请销毁？</summary>
       <div class="a">
-        <p>在钉钉回复：<b>「确认销毁 + AP单号」</b>，我们收到后安排，当天处理。</p>
-        <p class="note">销毁<b>不收费</b>，但确认后<b>不可撤回</b>。一批多单的时候，请逐单确认，别一句话打包确认。</p>
+        <p>在钉钉回复：<b>「确认销毁 + AP单号」</b>，我们收到就安排，当天处理。</p>
+        <p class="note"><b>不收费</b>，但确认后<b>不可撤回</b>。一批多单请逐单确认，别一句话打包确认。</p>
       </div>
     </details>
-    <details>
-      <summary>销毁了还能反悔吗？</summary>
-      <div class="a">
-        <p><b>不能。</b>销毁是不可逆的，确认之前请想清楚。</p>
-        <p>如果只是暂时没想好，可以先不确认，包裹放在仓库里不会动。</p>
-      </div>
-    </details>
-    <details>
-      <summary>销毁要收费吗？</summary>
-      <div class="a"><p><b>不收费。</b></p></div>
-    </details>
-  </section>
-
-  <!-- 自提 -->
-  <section id="s5">
-    <h2>自提</h2>
     <details>
       <summary>自提怎么预约？</summary>
       <div class="a">
-        <p>提前 <b>1 个工作日</b>预约，告诉客服你大概哪天来、来几个人，我们帮你登记。</p>
-        <p>来的时候<b>带好提货单</b>，到仓凭单取件。</p>
-      </div>
-    </details>
-    <details>
-      <summary>去哪个仓库取？地址在哪？</summary>
-      <div class="a">
-        <p>在香港仓自提。<b>预约成功后，客服会把详细地址、联系人、可提货时间段发给你</b>，按那条信息去就行。</p>
-        <p class="note">不要凭旧地址直接过去，仓库和时段会调整，以客服确认的为准。</p>
-      </div>
-    </details>
-    <details>
-      <summary>自提要收费吗？</summary>
-      <div class="a">
-        <p>自提<b>不收操作费</b>。但如果包裹在仓里放太久，超出免费仓储期可能产生仓租，具体金额问客服。</p>
+        <p>提前 <b>1 个工作日</b>预约，告诉客服哪天来、几个人，帮你登记。来的时候<b>带好提货单</b>。</p>
+        <p>自提<b>不收操作费</b>；预约成功后客服发详细地址、联系人和可提货时段，别凭旧地址直接过去。</p>
       </div>
     </details>
   </section>
 
   <!-- 清关 -->
-  <section id="s6">
+  <section id="s5">
     <h2>清关</h2>
     <details>
       <summary>清关失败了怎么办？</summary>
       <div class="a">
-        <p>一般是<b>资料不全</b>或<b>申报货值不符</b>。</p>
-        <p>需要重新上传身份证 / 货值证明；包裹退回香港仓后要再寄一次，会<b>另付一次运费</b>。把单号发客服，我们告诉你具体缺什么。</p>
+        <p>一般是<b>资料不全</b>或<b>申报货值不符</b>。需要重新上传身份证 / 货值证明；退回香港仓后再寄一次会<b>另付运费</b>。</p>
+        <p>把单号发客服，我们告诉你具体缺什么。</p>
       </div>
     </details>
     <details>
-      <summary>身份证怎么上传？</summary>
-      <div class="a">
-        <p>包裹发出后，顺丰会发一条带链接的短信，点进去上传<b>收件人身份证正反面</b>。</p>
-        <p class="note">链接有时会进垃圾短信，没收到就让收件人查一下拦截记录。</p>
-      </div>
-    </details>
-    <details>
-      <summary>上传了为什么还是「待审核」？</summary>
-      <div class="a">
-        <p>海关审核一般 <b>1-2 个工作日</b>，显示「待向海关审核」是正常状态，通过后会自动更新。</p>
-        <p>超过 2 个工作日还没动静，把单号发客服帮你查。</p>
-      </div>
-    </details>
-    <details>
-      <summary>清关要交税吗？税怎么算？</summary>
+      <summary>要交税吗？</summary>
       <div class="a">
         <p>税金由<b>收件人</b>承担，金额由海关核定，我们不经手。</p>
-        <p>申报货值越高，税可能越多——所以按货物实际成交价如实申报就好。</p>
-      </div>
-    </details>
-    <details>
-      <summary>申报货值填多少合适？</summary>
-      <div class="a">
-        <p><b>请按货物实际成交价如实申报。</b></p>
-        <p>低报容易在海关查验时被拦下，产生额外的查验、退运或罚款成本，反而更贵；高报则税额变多。如实申报是唯一稳妥的做法。</p>
+        <p><b>请按货物实际成交价如实申报。</b>低报容易在查验时被拦下、产生额外费用，反而更贵。</p>
       </div>
     </details>
   </section>
 
-  <!-- 改地址 -->
-  <section id="s7">
-    <h2>改地址 / 改收件人</h2>
+  <!-- 地址 · 费用 -->
+  <section id="s6">
+    <h2>地址 · 费用</h2>
     <details>
-      <summary>能改收件地址吗？</summary>
+      <summary>能改收件地址或电话吗？</summary>
       <div class="a">
-        <p><b>出库前可以改，出库后就改不了了</b>——已经交给顺丰的件，只能等退回香港仓后重新寄一次（要再付运费）。</p>
-        <p>要改的话尽快把新地址发客服，越早越好。</p>
+        <p><b>出库前可以改，出库后就改不了</b>——已交顺丰的件只能等退回香港仓重新寄（要再付运费）。</p>
+        <p class="note">改电话要<b>连带更新身份证信息</b>，否则清关会失败。这是最容易踩的坑。</p>
       </div>
     </details>
-    <details>
-      <summary>收件人电话能改吗？</summary>
-      <div class="a">
-        <p>和地址一样，<b>出库前可以改</b>。</p>
-        <p class="note">改电话的时候<b>要连带更新身份证信息</b>，否则清关会失败——这是最容易踩的坑。</p>
-      </div>
-    </details>
-    <details>
-      <summary>香港仓地址是多少？我要填到速卖通后台</summary>
-      <div class="a">
-        <p>退货地址由客服提供，<b>请向客服索取当前有效的入仓地址和收件人信息</b>，再填到速卖通后台。</p>
-        <p class="note">地址和联系人会变，用旧的地址可能导致包裹送错仓、无法入库。</p>
-      </div>
-    </details>
-  </section>
-
-  <!-- 费用 -->
-  <section id="s8">
-    <h2>费用</h2>
     <details>
       <summary>退运运费多少？</summary>
       <div class="a">
-        <p>按<b>重量</b>和<b>目的地</b>算，一单一个价。</p>
-        <p>把 AP 单号和内地收货城市发客服，我们查完报价给你。</p>
+        <p>按<b>重量</b>和<b>目的地</b>算，一单一个价。把 AP 单号和内地收货城市发客服，查完报价给你。</p>
       </div>
     </details>
     <details>
       <summary>仓储费怎么算？</summary>
       <div class="a">
-        <p>入仓后有免费仓储期，<b>超出部分按天计仓租</b>，具体天数和单价以下单时的约定为准。</p>
-        <p class="note">不确定自己还剩几天？把单号发客服，我们帮你算。</p>
-      </div>
-    </details>
-  </section>
-
-  <!-- 合作 开票 -->
-  <section id="s9">
-    <h2>合作与开票</h2>
-    <details>
-      <summary>怎么和你们合作？</summary>
-      <div class="a">
-        <p>先告诉客服你是<b>速卖通哪个类目</b>的商家、大概每天多少单，我们会安排专人跟你对接开户。</p>
+        <p>入仓后有免费仓储期，<b>超出部分按天计仓租</b>，天数和单价以下单时的约定为准。</p>
+        <p class="note">不确定还剩几天？把单号发客服，帮你算。</p>
       </div>
     </details>
     <details>
-      <summary>开户要多久？</summary>
-      <div class="a"><p>一般 <b>1-3 个工作日</b>，资料齐的话更快。</p></div>
-    </details>
-    <details>
-      <summary>你们支持哪些平台？</summary>
-      <div class="a"><p>目前主要服务<b>速卖通</b>商家，其他平台可以具体聊。</p></div>
-    </details>
-    <details>
-      <summary>可以开发票吗？</summary>
+      <summary>香港仓地址是多少？</summary>
       <div class="a">
-        <p>可以。把<b>开票信息（抬头、税号）</b>和<b>要开的账单月份</b>发客服，我们安排开票。</p>
+        <p>退货地址<b>请向客服索取当前有效的入仓地址和收件人信息</b>，再填到速卖通后台。</p>
+        <p class="note">地址和联系人会变，用旧地址可能导致包裹送错仓、无法入库。</p>
       </div>
     </details>
   </section>
 
   <div class="cta">
     <p class="t">上面没有你的问题？</p>
-    <p>回钉钉把单号和问题一起发过来，客服会直接回你。</p>
-    <div class="step"><i>1</i><span>复制单号（AP 或 LL 开头）</span></div>
-    <div class="step"><i>2</i><span>连问题一起发到钉钉</span></div>
-    <div class="step"><i>3</i><span>等回复，工作日一般 30 分钟内</span></div>
-    <p class="note" style="margin-top:12px;font-size:13.2px;color:#6b7c8f">
-      客服在线时间：工作日 9:00—18:00。非工作时间的消息，上班后会优先处理。</p>
-  </div>
-
-  <div class="warn">
-    <b>两件事提醒一下：</b>① 销毁不可撤回，确认前请核对单号；② 收件地址、电话一旦出库就改不了，下单时务必填对。
+    <p>回钉钉把单号和问题一起发过来，客服直接回你。</p>
+    <p class="tel">客服在线时间：工作日 9:00—18:00，非工作时间的消息上班后优先处理。</p>
   </div>
 
   <footer>
-    本页是常见问题的速查版，方便你先自己看；具体时效、费用、地址以客服确认为准。<br>
+    本页是常见问题的速查版，具体时效、费用、地址以客服确认为准。<br>
     内容更新：2026-12-07 · 杭州乐链 香港退运
   </footer>
 </div>
 
 <script>
-  // 只做一件小事：点开一个问题时，自动收起同组其他展开项，避免手机上一屏全是展开的内容
+  // 点开一个问题时，收起同组其他展开项，避免手机上一屏全是展开的内容
   document.querySelectorAll('section').forEach(function (sec) {
     var items = sec.querySelectorAll('details');
     items.forEach(function (d) {
