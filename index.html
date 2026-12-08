@@ -60,12 +60,10 @@
     background:var(--card); border:1.5px solid #bcdcfb; border-radius:16px; padding:17px;
     margin:-16px 0 14px; box-shadow:var(--shadow-hi); position:relative; overflow:hidden;
   }
-  .syscard::before{   /* 顶部渐变条 */
+  .syscard::before{   /* 顶部渐变条（静态，不做位移动画：改背景位置每帧都在重绘，手机上会掉帧） */
     content:""; position:absolute; left:0; right:0; top:0; height:3px;
     background:linear-gradient(90deg,#1485ee,#58c4ff,#1485ee);
-    background-size:200% 100%; animation:slidebar 6s linear infinite;
   }
-  @keyframes slidebar{to{background-position:200% 0}}
   .syscard .hd{display:flex;align-items:center;gap:8px;margin-bottom:8px}
   .syscard .tag{
     font-size:11.5px;font-weight:700;color:#fff;background:var(--accent);
@@ -82,12 +80,15 @@
     transition:transform .18s ease, box-shadow .18s ease;
   }
   .syscard .btn:active{transform:translateY(1px) scale(.995);box-shadow:0 3px 10px -4px rgba(20,133,238,.6)}
-  .syscard .btn::after{   /* 扫光 */
-    content:"";position:absolute;top:0;bottom:0;width:38%;
+  .syscard .btn::after{   /* 扫光：只在桌面鼠标悬停时扫一次，手机上不常驻跑动画 */
+    content:"";position:absolute;top:0;bottom:0;width:38%;pointer-events:none;
     background:linear-gradient(100deg,transparent,rgba(255,255,255,.42),transparent);
-    transform:translateX(-160%); animation:sheen 3.6s ease-in-out infinite;
+    transform:translate3d(-160%,0,0);opacity:0;
   }
-  @keyframes sheen{0%,62%{transform:translateX(-160%)}82%,100%{transform:translateX(320%)}}
+  @media (hover:hover) and (prefers-reduced-motion: no-preference){
+    .syscard .btn:hover::after{opacity:1;animation:sheen .9s ease-out 1}
+  }
+  @keyframes sheen{from{transform:translate3d(-160%,0,0)}to{transform:translate3d(320%,0,0)}}
   .syscard .meta{font-size:12.6px;color:var(--sub);margin:10px 0 0;text-align:center}
 
   .idbox{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 15px;margin:0 0 14px;box-shadow:var(--shadow)}
@@ -96,7 +97,9 @@
         border-radius:4px;padding:0 5px;font-weight:700}
 
   /* ── 导航 ───────────────────────────────── */
-  nav{position:sticky;top:0;z-index:9;background:rgba(244,247,251,.94);backdrop-filter:blur(10px);
+  /* 顶部吸附条：不用 backdrop-filter（毛玻璃在滚动时要每帧重算模糊，是手机卡顿的大头） */
+  nav{position:sticky;top:0;z-index:9;background:rgba(244,247,251,.975);
+      box-shadow:0 1px 0 rgba(16,40,74,.07);
       padding:8px 0 10px;margin:0 -16px 6px}
   .chips{display:flex;gap:7px;overflow-x:auto;padding:0 16px;scrollbar-width:none}
   .chips::-webkit-scrollbar{display:none}
