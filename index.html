@@ -46,7 +46,7 @@
   .logo img{width:100%;height:100%;display:block}
   .kicker{font-size:12.5px;letter-spacing:.16em;font-weight:700;color:var(--orange-dk)}
   h1{font-size:22px;line-height:1.36;margin:0 0 8px;font-weight:800;letter-spacing:-.02em;color:var(--ink)}
-  header p{margin:0;font-size:14px;color:var(--ink-3);line-height:1.75;max-width:30em}
+  header p{margin:0;font-size:13.6px;color:var(--ink-3);line-height:1.7;max-width:30em}
 
   .syscard{
     background:linear-gradient(180deg,rgba(233,244,255,.78) 0%,rgba(255,255,255,.66) 64%);
@@ -169,15 +169,7 @@
   .a li{margin:3px 0}
   .a a{color:var(--blue-dk);text-decoration:underline;text-underline-offset:2px;text-decoration-thickness:1px}
 
-  .keyrule{background:var(--orange-lt);border:1px solid #fbd9b6;border-left:4px solid var(--orange);
-           border-radius:10px;padding:12px 14px;font-size:14.2px;color:#8a4a0a;margin:0 0 10px;line-height:1.8}
-  .keyrule b{color:var(--orange-dk)}
 
-  .pick{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px}
-  .pick .row{background:rgba(255,255,255,.64);border:1px solid rgba(255,255,255,.92);border-radius:12px;
-             padding:10px 12px;box-shadow:0 1px 2px rgba(20,45,75,.035),inset 0 1px 0 rgba(255,255,255,.95)}
-  .pick .row b{display:block;font-size:14.6px;color:var(--blue-dk);margin-bottom:1px}
-  .pick .row span{display:block;color:var(--ink-3);font-size:12.8px;line-height:1.6}
 
   .cta{background:linear-gradient(170deg,#1b6cc0 0%,#1560b0 60%,#104d90 100%);border-radius:18px;
        padding:18px;margin-top:26px;color:#fff;border:1px solid rgba(255,255,255,.18);
@@ -209,7 +201,7 @@
       <div class="kicker">GLOLINKER · 乐链</div>
     </div>
     <h1>香港乐链本地退<br>海外退内地 · 常见问题</h1>
-    <p>入仓后怎么走、要多久、费用怎么算；查件和下单，登录系统就能办。</p>
+    <p>入仓后怎么走、要多久、费用怎么算，查件下单都能办。</p>
   </div>
 </header>
 
@@ -225,7 +217,7 @@
 
   <div class="idbox">
     <div class="idrow"><b>AP</b><span>出库单号</span></div>
-    <div class="idrow"><b>LL</b><span>退运单号</span></div>
+    <div class="idrow"><b>LL</b><span>退运单号<br>（账单号）</span></div>
     <div class="idrow"><b>SF</b><span>顺丰出库单号</span></div>
   </div>
 
@@ -235,7 +227,7 @@
         <circle cx="11" cy="11" r="7"></circle><path d="M16.5 16.5 21 21"></path>
       </svg>
       <input id="q" type="search" inputmode="search" autocomplete="off" autocapitalize="off"
-             spellcheck="false" placeholder="搜一下：关税、自提、销毁、账单…">
+             spellcheck="false" placeholder="搜关键词：例如：关税、自提、销毁">
       <button class="qclear" id="qclear" type="button" aria-label="清除" hidden>×</button>
     </div>
     <div class="qmeta"><span id="qcount"></span></div>
@@ -271,50 +263,49 @@
   <section id="s1">
     <h2><span class="ico"><svg viewBox="0 0 24 24"><circle cx="5.5" cy="12" r="2.2"/><circle cx="18.5" cy="12" r="2.2"/><path d="M7.7 12h8.6"/></svg></span>业务与链路说明</h2>
     <details open>
-      <summary>这条链路的相关问题，在哪里了解？</summary>
+      <summary>关于此链路（顺丰）退内地相关的问题，请问在哪里可以了解此链路？</summary>
       <div class="a">
-        <p>这条链路的相关问题，平台已在 SOP 公告中统一说明，可以先按公告查阅：</p>
-        <p class="note"><a href="https://www.yuque.com/emgc15/savmg6/nyx9wsfdex1nazt5" target="_blank" rel="noopener">本地退海外退内地 · 乐链账单确认 SOP</a>（点开即可看，不用登录）</p>
+        <p>该链路的相关问题已在平台 SOP 公告中统一说明，麻烦您先按平台公告查阅了解此链路相关事项：<a href="https://www.yuque.com/emgc15/savmg6/nyx9wsfdex1nazt5" target="_blank" rel="noopener">https://www.yuque.com/emgc15/savmg6/nyx9wsfdex1nazt5</a></p>
       </div>
     </details>
     <details>
-      <summary>速卖通是不是取消了退回大陆的选项？</summary>
+      <summary>速卖通是否取消了退回大陆的选项？</summary>
       <div class="a">
-        <p>没有。目前平台只下线了「<b>不可达退回内地</b>」这一项业务；<b>本地退、海外退内地的退回服务仍然正常。</b></p>
+        <p>目前平台仅下线了「不可达退回内地」业务；本地退、海外退内地的退回服务仍然正常。</p>
       </div>
     </details>
     <details>
       <summary>退运就是退回内地吗？</summary>
       <div class="a">
-        <p>退运即退回你指定的<b>内地或香港地址</b>。</p>
-        <p class="note">系统里那一项写作「退回内地」，意思就是退回国内。</p>
+        <p>退运即退回您指定的内地或中国香港地址。</p>
       </div>
     </details>
     <details>
-      <summary>为什么以前能直接退回内地，现在都要走快递、还要清关？</summary>
+      <summary>为什么以前包裹能直接退回内地我们手里，现在都要走快递、还要清关？</summary>
       <div class="a">
-        <p>平台系统会根据订单目的国、物流链路、清关合规要求和综合成本，<b>自动匹配服务商链路</b>。当前这条链路是以快递形式退回内地商家，因此需要经过清关环节。</p>
-        <p>如果不需要用这种方式退回，可以在店铺后台点「拒绝」账单，并更改退货处理方案设置。</p>
+        <p>平台系统会根据订单目的国、物流链路、清关合规要求及综合成本，自动匹配服务商链路，当前这条链路是以快递形式退回内地商家，因此需经清关环节。若您不需要此方式退回，可在店铺后台点击「拒绝」账单，并更改退货处理方案设置。</p>
       </div>
     </details>
     <details>
-      <summary>不想用这条链路退回内地，怎么办？</summary>
+      <summary>不想用此链路退回内地怎么办？</summary>
       <div class="a">
-        <p>如果确认这一单货物不需要了，请在<b>店铺后台点「拒绝」账单</b>，并在后台<b>更改退货处理方案设置</b>。</p>
-        <p class="note">操作手册：<a href="https://www.yuque.com/emgc15/savmg6/ib0p5v8vd0z44aef" target="_blank" rel="noopener">跨境 · 售后退货处理方案设置</a>。还有疑问请咨询平台客服。</p>
+        <p>如果您确认此单货物不需要了，请在店铺后台点击"拒绝"账单，并在店铺后台更改退货处理方案设置；</p>
+        <p>具体可查看平台公告【跨境-售后退货处理方案设置操作手册】：<a href="https://www.yuque.com/emgc15/savmg6/ib0p5v8vd0z44aef" target="_blank" rel="noopener">https://www.yuque.com/emgc15/savmg6/ib0p5v8vd0z44aef</a></p>
+        <p>还有疑问的，请咨询平台客服。</p>
       </div>
     </details>
     <details>
-      <summary>不可达业务怎么咨询？</summary>
+      <summary>不可达业务如何咨询？</summary>
       <div class="a">
-        <p>平台已下线「不可达退回内地」业务。如果还需要合作开展这项业务，请联系我们确认对接方式。</p>
+        <p>平台已下线不可达退回内地业务。如您还需合作开展此业务，请联系我们的不可达小组，由专人为您对接流程与报价：</p>
+        <p>【联系方式】电话：17398056515；邮箱：glolinker002@dtlinker.com； 钉钉号：glolinker002/glolinker003</p>
       </div>
     </details>
     <details>
       <summary>怎么区分是不可达包裹还是本地退包裹？</summary>
       <div class="a">
-        <p><b>消费者签收后</b>退回的包裹，属于<b>本地退</b>；<b>未签收或未送达</b>就退回的，属于<b>不可达</b>。</p>
-        <p>也可以根据包裹上的单号查询。需要进一步协助的，请联系平台客服。</p>
+        <p>消费者签收后退回的包裹属于本地退，未签收或者未送达退回的属于不可达。</p>
+        <p>您也可以根据包裹上的单号进行查询。如需进一步协助，可咨询平台客服。</p>
       </div>
     </details>
   </section>
@@ -323,16 +314,15 @@
   <section id="s2">
     <h2><span class="ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="8.2" r="3.4"/><path d="M5.5 19.6c0-3.6 2.9-6.1 6.5-6.1s6.5 2.5 6.5 6.1"/></svg></span>账号与登录</h2>
     <details>
-      <summary>系统登录邮箱，一定要用店铺注册邮箱吗？</summary>
+      <summary>系统登录邮箱一定是平台店铺注册邮箱吗？</summary>
       <div class="a">
-        <p><b>不需要。</b>邮箱只要能正常接收验证码就可以，方便你登录系统即可，不必和店铺注册邮箱一致。</p>
+        <p>不需要。邮箱只要能正常接收验证码即可，方便您后续登录操作系统就行，无需与店铺注册邮箱一致。</p>
       </div>
     </details>
     <details>
       <summary>一个账号可以绑定多个店铺吗？</summary>
       <div class="a">
-        <p>可以。<b>邮箱即为一个账号</b>，一个账号支持绑定多个店铺。</p>
-        <p class="note">但一个店铺只能绑定一个邮箱，不能绑定多个邮箱。</p>
+        <p>可以。邮箱即为一个账号，一个账号支持绑定多个店铺。但是一个店铺只能绑定一个邮箱，不能绑定多个邮箱。</p>
       </div>
     </details>
   </section>
@@ -341,30 +331,30 @@
   <section id="s3">
     <h2><span class="ico"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.4"/><path d="M16.2 16.2 20.5 20.5"/></svg></span>信息查询</h2>
     <details>
-      <summary>怎么查店铺 ID、AP、LL 对应的单号？</summary>
+      <summary>如何查询店铺 ID／AP／LL 对应的单号？</summary>
       <div class="a">
-        <p>这里查询后用于绑定我司系统。具体查询方式可参考平台公告中的 SOP：</p>
-        <p class="note"><a href="https://www.yuque.com/emgc15/savmg6/nyx9wsfdex1nazt5" target="_blank" rel="noopener">本地退海外退内地 · 乐链账单确认 SOP</a>。如查询仍有疑问，请咨询平台客服。</p>
+        <p>此处查询后用于绑定我司系统。具体查询方式可参考平台公告中的 SOP：<a href="https://www.yuque.com/emgc15/savmg6/nyx9wsfdex1nazt5" target="_blank" rel="noopener">https://www.yuque.com/emgc15/savmg6/nyx9wsfdex1nazt5</a></p>
+        <p>如查询仍有疑问，请咨询平台客服。</p>
       </div>
     </details>
     <details>
-      <summary>顺丰寄出后，怎么查顺丰单号关联的 AP 和 LL 单号？</summary>
+      <summary>顺丰寄出后，怎么查询顺丰单号关联的 AP 单号和 LL 单号？</summary>
       <div class="a">
-        <p>登录客户服务中心，进「<b>订单管理</b>」即可查询。</p>
-        <p class="note">系统首页提供操作手册及操作视频，可参照操作。</p>
+        <p>登录【香港乐链本地退／海外退内地客户服务中心系统】：<a href="https://hkcs.glolinker.com/" target="_blank" rel="noopener">https://hkcs.glolinker.com/</a> ，进入系统首页的「订单管理」即可查询。</p>
+        <p>系统首页提供操作手册及操作视频，可供参考。</p>
       </div>
     </details>
     <details>
-      <summary>怎么统计香港仓里本店铺的退货包裹数量？</summary>
+      <summary>如何统计目前中国香港仓中本店铺的退货包裹数量？</summary>
       <div class="a">
-        <p>登录客户服务中心，进「<b>订单管理</b>」即可查询。</p>
-        <p class="note">系统首页提供操作手册及操作视频，可参照操作。</p>
+        <p>登录【香港乐链本地退／海外退内地客户服务中心系统】：<a href="https://hkcs.glolinker.com/" target="_blank" rel="noopener">https://hkcs.glolinker.com/</a> ，进入系统首页的「订单管理」即可查询。</p>
+        <p>系统首页提供操作手册及操作视频，可供参考。</p>
       </div>
     </details>
     <details>
-      <summary>怎么查订单进度？（香港仓退运、到国内、自提）</summary>
+      <summary>如何查询订单进度（如中国香港仓退运、到达国内仓、自提等）？</summary>
       <div class="a">
-        <p>包裹在途进度，建议<b>优先咨询平台客服</b>查询。</p>
+        <p>关于包裹在途进度（如中国香港仓退运、到达国内仓、自提等），建议您优先咨询平台客服查询。</p>
       </div>
     </details>
   </section>
@@ -372,27 +362,18 @@
   <!-- 04 退运指令与包裹处理 -->
   <section id="s4">
     <h2><span class="ico"><svg viewBox="0 0 24 24"><path d="M9 5.6 5.4 9.1 9 12.6"/><path d="M5.4 9.1h8.4a4.2 4.2 0 0 1 0 8.4h-3"/></svg></span>退运指令与包裹处理</h2>
-    <div class="pick">
-      <div class="row"><b>退回国内</b><span>付运费 + 上传身份证</span></div>
-      <div class="row"><b>退回香港</b><span>寄到香港地址</span></div>
-      <div class="row"><b>销毁</b><span>目前不收费</span></div>
-      <div class="row"><b>自提</b><span>先拣货再预约取件</span></div>
-    </div>
-    <div class="keyrule">
-      <b>关键规则：</b>包裹入仓或拒绝账单后，<b><span class="hl">14 个自然日</span></b>内要给出指令；逾期未给指令的按<b>销毁</b>处理，不可撤回。
-    </div>
     <details>
-      <summary>能修改包裹的申报货值吗？</summary>
+      <summary>能否修改包裹的申报货值？</summary>
       <div class="a">
-        <p>可以。在客户服务中心对本单重新下达指令，重新填写申报货品信息后提交。</p>
-        <p class="note">具体步骤见系统首页的操作手册及操作视频。</p>
+        <p>请登录【香港乐链本地退海外退内地客户服务中心系统】：<a href="https://hkcs.glolinker.com/" target="_blank" rel="noopener">https://hkcs.glolinker.com/</a> 。系统首页提供操作手册及操作视频，可供参考。</p>
+        <p>关于此问题，详见 SOP 第 10 页《3.2.2 操作步骤》。</p>
       </div>
     </details>
     <details>
-      <summary>能修改包裹的收货地址吗？</summary>
+      <summary>能否修改包裹的收货地址？</summary>
       <div class="a">
-        <p>可以。在客户服务中心对本单重新下达指令，重新选择收件地址后提交。</p>
-        <p class="note">已出库（交给快递）之后无法修改，只能等退回香港仓再寄一次，那要再付一次运费。</p>
+        <p>登录【香港乐链本地退海外退内地客户服务中心系统】：<a href="https://hkcs.glolinker.com/" target="_blank" rel="noopener">https://hkcs.glolinker.com/</a> 。系统首页提供操作手册及操作视频，可供参考。</p>
+        <p>关于此问题，详见 SOP 第 10 页《3.2.2 操作步骤》。</p>
       </div>
     </details>
   </section>
@@ -401,39 +382,34 @@
   <section id="s5">
     <h2><span class="ico"><svg viewBox="0 0 24 24"><path d="M12 3.6 19 6.2v5.4c0 4.3-3 7.6-7 9-4-1.4-7-4.7-7-9V6.2l7-2.6Z"/><path d="M12 9.2v3.6"/><path d="M12 15.9h.01"/></svg></span>清关与异常处理</h2>
     <details>
-      <summary>清关失败被退回香港仓的包裹怎么办？可以二次寄出吗？</summary>
+      <summary>清关失败被退回中国香港仓的包裹怎么办？可以二次寄出吗？</summary>
       <div class="a">
-        <p>清关失败退回仓库的包裹，按常规流程需作<b>销毁</b>处理。同时支持：</p>
-        <ol>
-          <li><b>自提</b>——到仓自取，或安排快递上门取件；</li>
-          <li><b>二次寄出</b>——寄回国内或寄到香港，<b>都要再付一次运费</b>（与首次寄出相同）；寄回国内的仍有再次清关失败的风险。</li>
-        </ol>
-        <p class="note">条件允许的话，建议优先选择自提。</p>
+        <p>清关失败退回仓库的包裹，按常规流程需作销毁处理；同时支持您到仓自提，或安排快递上门取件。</p>
+        <p>如需二次寄出，需再次支付运费（费用与首次寄出相同），且存在再次清关失败的风险。如条件允许，建议您优先选择自提。</p>
       </div>
     </details>
     <details>
-      <summary>收到顺丰短信，怎么配合清关、提供资料？</summary>
+      <summary>收到顺丰短信，如何配合清关并提供清关资料？</summary>
       <div class="a">
-        <p>需要配合提供清关资料时，顺丰会以<b>短信</b>形式通知对应收件人，收件人按短信提示及时提供资料即可。</p>
+        <p>如需配合提供清关资料，顺丰会以短信形式通知对应收件人。请收件人根据短信提示及时提供相关资料即可。</p>
       </div>
     </details>
     <details>
-      <summary>已经付了运费，为什么还是没退回国内、清关失败？</summary>
+      <summary>已支付运费，为什么包裹没有退回国内、仍然清关失败？</summary>
       <div class="a">
-        <p>清关需遵循国家相关法规，结果<b>由海关最终判定，并非我司所能控制</b>，确实无法保证百分百清关成功，敬请理解。</p>
+        <p>清关需遵循国家相关法规，结果由海关最终判定，并非我司所能控制，因此确实无法保证百分百清关成功，敬请理解。</p>
       </div>
     </details>
     <details>
-      <summary>怎么核实清关失败的具体原因？</summary>
+      <summary>如何核实清关失败的具体原因？</summary>
       <div class="a">
-        <p>把对应的包裹运单号发我们，我们会协助向顺丰核实具体原因。</p>
+        <p>请提供对应的包裹运单号，我们将协助向顺丰核实清关失败的具体原因。</p>
       </div>
     </details>
     <details>
-      <summary>清关失败退回的包裹可以暂存多久？</summary>
+      <summary>清关失败退回的包裹可暂存多久？</summary>
       <div class="a">
-        <p>包裹退回仓库后，暂存时效为 <span class="hl">14 个自然日</span>。超时未收到明确指令的包裹将作<b>销毁</b>处理。</p>
-        <p class="note">仓库包裹数量较多，建议尽早提供指令，避免误操作。</p>
+        <p>包裹退回仓库暂存时效为 14 个自然日，超时未收到明确指令的包裹将作销毁处理。因仓库包裹数量较多，建议您尽早提供指令，避免误操作。</p>
       </div>
     </details>
   </section>
@@ -444,29 +420,28 @@
     <details>
       <summary>包裹支持自提吗？</summary>
       <div class="a">
-        <p>支持。登录客户服务中心，进「<b>订单管理</b>」，可自主下达处理指令：<b>退回国内／退回香港／销毁／自提</b>。</p>
-        <p class="note">流程：确认要自提的包裹（或在系统下自提指令）→ 等仓库全部拣货完成 → 线下预约时间 → 凭提货单到仓取货。</p>
+        <p>支持的。您可登录【香港乐链本地退／海外退内地客户服务中心系统】：<a href="https://hkcs.glolinker.com/" target="_blank" rel="noopener">https://hkcs.glolinker.com/</a> ，进入系统首页的「订单管理」，自主下达处理指令：退回内地／退回中国香港／销毁／自提。</p>
+        <p>具体操作可参考系统首页提供的操作手册及操作视频。</p>
       </div>
     </details>
     <details>
-      <summary>香港仓的地址和提货时间是？</summary>
+      <summary>乐链中国香港仓的地址和提货时间？</summary>
       <div class="a">
-        <p>自提仓库地址：中国香港 新界 元朗 流浮山 厦村 屏厦路 DD125, LOT 136, 261, 265</p>
-        <p>提货时间：<b>周一至周五 <span class="nw">9:00—12:00</span>、<span class="nw">13:30—17:00</span></b>（午休时段不提货）。</p>
-        <p class="note">此地址仅供本地退／海外退内地业务的商家到仓自提使用。如涉及不可达等其他场景要填写我司仓库地址，请联系客服咨询。</p>
+        <p>【本地退海外退内地】自提仓库地址：中国香港新界元朗流浮山廈村屏廈路 DD125, LOT 136, 261, 265</p>
+        <p>【本地退海外退内地】提货时间：周一至周五 9:00–12:00、13:30–17:00</p>
+        <p>注：此仓库地址仅供本地退／海外退内地业务的商家到仓自提使用。如涉及不可达等其他场景需要填写我司仓库地址，请联系客服咨询。</p>
       </div>
     </details>
     <details>
-      <summary>能把多个包裹合并成一个寄出吗？</summary>
+      <summary>可以把仓库中的多个包裹合并成一个寄出吗？</summary>
       <div class="a">
-        <p><b>退运包裹按单件分开寄出。</b></p>
-        <p>想一次性取走多个包裹，可以选择<b>自提</b>：自行下快递单，待仓库拣货完成后，安排快递上门一并取走。</p>
+        <p>退运包裹按单件分开寄出。如需一次性取走多个包裹，您可选择自提（自行下快递单），待仓库拣货完成后，安排快递上门一并取走。</p>
       </div>
     </details>
     <details>
       <summary>自提和销毁收费吗？</summary>
       <div class="a">
-        <p><b>目前不收费。</b>后续如有收费标准变动，我们会提前通知。</p>
+        <p>目前不收费。后续如有收费标准变动，我们会提前通知。</p>
       </div>
     </details>
   </section>
@@ -477,24 +452,22 @@
     <details>
       <summary>为什么还要支付关税（税金）？</summary>
       <div class="a">
-        <p>这条链路采用<b>快递直发通道</b>，运费中<b>不包含关税税金</b>。如产生关税税金，需由<b>收货人</b>支付，一般在快递派送中到付。</p>
+        <p>此链路采用快递直发通道，运费中不包含关税税金；如产生关税税金，需由收货人支付，一般在快递派送中到付。</p>
       </div>
     </details>
     <details>
       <summary>为什么需要支付两次运费？</summary>
       <div class="a">
-        <p>退国内是分两段收费：</p>
-        <ol>
-          <li>海外平台仓 → 香港仓</li>
-          <li>香港仓 → 内地商家仓（<b>乐链只负责此段链路</b>）</li>
-        </ol>
-        <p class="note"><a href="https://www.yuque.com/emgc15/savmg6/nyx9wsfdex1nazt5" target="_blank" rel="noopener">平台公告 SOP</a>里有计费口径说明。</p>
+        <p>当前退国内分两段收费：</p>
+        <p>1. 海外平台仓 → 中国香港仓</p>
+        <p>2. 中国香港仓 → 内地商家仓（乐链只负责此段链路）</p>
+        <p>具体参考平台公告SOP：<a href="https://www.yuque.com/emgc15/savmg6/nyx9wsfdex1nazt5" target="_blank" rel="noopener">https://www.yuque.com/emgc15/savmg6/nyx9wsfdex1nazt5</a></p>
       </div>
     </details>
     <details>
-      <summary>寄香港和退大陆的运费一样吗？</summary>
+      <summary>寄中国香港和退大陆的运费一样吗？</summary>
       <div class="a">
-        <p><b>一样。</b>均需在平台确认账单后按标准计费。</p>
+        <p>一样，均需在平台确认账单后按标准计费。</p>
       </div>
     </details>
   </section>
@@ -505,29 +478,26 @@
     <details>
       <summary>账单在哪里确认？</summary>
       <div class="a">
-        <p>商家后台 → 资金 → 资金管理 → 其他服务 → 待确认账单</p>
-        <p class="note"><a href="https://www.yuque.com/emgc15/savmg6/nyx9wsfdex1nazt5" target="_blank" rel="noopener">平台公告 SOP</a>里有确认账单的逐步操作。</p>
+        <p>确认路径：商家后台 → 资金 → 资金管理 → 其他服务 → 待确认账单。</p>
+        <p>具体参考平台公告SOP：<a href="https://www.yuque.com/emgc15/savmg6/nyx9wsfdex1nazt5" target="_blank" rel="noopener">https://www.yuque.com/emgc15/savmg6/nyx9wsfdex1nazt5</a></p>
       </div>
     </details>
     <details>
       <summary>拒绝账单后包裹怎么处理？</summary>
       <div class="a">
-        <p>如果选择自提／销毁，<b>请先在我司系统提交对应指令，再到店铺后台拒绝账单</b>。</p>
-        <p>如逾期未提交指令、且已经拒绝账单，包裹将作<b>销毁</b>处理。</p>
+        <p>若选择自提／销毁，请先在我司系统提交对应指令，再到店铺后台拒绝账单。如逾期未提交指令且已拒绝账单，包裹将作销毁处理。</p>
       </div>
     </details>
     <details>
       <summary>拒绝账单会影响其它包裹退回内地吗？</summary>
       <div class="a">
-        <p><b>不会。</b>目前支持按单个包裹独立处置，拒绝某一笔账单不影响其他包裹正常退回。</p>
-        <p class="note">如后续规则有变动，我们会提前通知。</p>
+        <p>不会，目前支持按单个包裹独立处置，拒绝某一笔账单不影响其他包裹正常退回。如后续规则有变动，我们会提前通知。</p>
       </div>
     </details>
     <details>
-      <summary>拒绝账单后包裹可以暂存多久？</summary>
+      <summary>拒绝账单后包裹可暂存多久？</summary>
       <div class="a">
-        <p>拒绝账单的包裹，暂存时效为 <span class="hl">14 个自然日</span>。</p>
-        <p>如包裹有其他处理指令，请在拒绝账单之日起 14 个自然日内告知我司；逾期未处理将作<b>销毁</b>处理，建议尽早安排。</p>
+        <p>拒绝账单的包裹暂存时效为 14 个自然日。如包裹有其他处理指令，请在拒绝账单之日起 14 个自然日内告知我司；逾期未处理，包裹将作销毁处理，建议您尽早安排。</p>
       </div>
     </details>
   </section>
