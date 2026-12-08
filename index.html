@@ -31,10 +31,10 @@
   /* 自助系统入口 */
   .syscard{background:var(--card);border:1.5px solid #bcdcfb;border-radius:14px;padding:16px;
            margin:-14px 0 14px;box-shadow:0 4px 16px rgba(16,40,74,.12);position:relative}
-  .syscard .hd{display:flex;align-items:center;gap:8px;margin-bottom:6px}
+  .syscard .hd{display:flex;align-items:center;gap:8px;margin-bottom:7px}
   .syscard .tag{font-size:11.5px;font-weight:700;color:#fff;background:var(--accent);
                 border-radius:5px;padding:1px 7px;letter-spacing:.04em}
-  .syscard .t{font-size:16px;font-weight:700}
+  .syscard .sysname{font-size:16px;font-weight:700;line-height:1.5;margin:0 0 9px;letter-spacing:-.01em}
   .syscard p{margin:0 0 10px;font-size:14px;color:#3c4d60;line-height:1.8}
   .syscard p b{color:var(--text)}
   .syscard .btn{display:block;text-align:center;background:var(--accent);color:#fff;text-decoration:none;
@@ -123,7 +123,8 @@
 <div class="wrap">
 
   <div class="syscard">
-    <div class="hd"><span class="tag">先看这里</span><span class="t">商家自助系统</span></div>
+    <div class="hd"><span class="tag">先看这里</span></div>
+    <h3 class="sysname">香港乐链本地退海外退内地客户服务中心</h3>
     <p>登录后能看到<b>本店全部在仓包裹</b>，也能直接下指令：<b>退回内地／退回香港／销毁／自提</b>。查件、下单都不用等客服。</p>
     <a class="btn" href="https://hkcs.glolinker.com/" target="_blank" rel="noopener">打开 hkcs.glolinker.com →</a>
     <p class="meta">邮箱验证码登录 · 一个账号可绑多个店铺 · 首页有操作手册和视频</p>
@@ -136,7 +137,7 @@
   <nav>
     <div class="chips">
       <a class="chip" href="#s1">查件</a>
-      <a class="chip" href="#s2">下指令</a>
+      <a class="chip" href="#s2">包裹到仓后</a>
       <a class="chip" href="#s3">账单 · 期限</a>
       <a class="chip" href="#s4">退回内地 · 费用</a>
       <a class="chip" href="#s5">清关</a>
@@ -171,7 +172,7 @@
 
   <!-- 下指令 -->
   <section id="s2">
-    <h2>到仓后下指令</h2>
+    <h2>包裹到仓后</h2>
     <div class="pick">
       <div class="row"><b>退回内地</b><span>付运费 + 上传收件人身份证</span></div>
       <div class="row"><b>退回香港</b><span>寄到你的香港地址</span></div>
@@ -185,7 +186,7 @@
       <summary>怎么下指令？</summary>
       <div class="a">
         <p>在自助系统里<b>自主下达</b>，四个方向任选一个。系统首页有操作手册和操作视频，照着点就行。</p>
-        <p class="note">指令下完不代表马上出库：退回内地要先付运费，仓库排期一般 2-3 个工作日。</p>
+        <p class="note">指令下完不代表马上出库：退回内地要先付运费，出库时间以仓库排期为准。</p>
       </div>
     </details>
     <details>
@@ -223,19 +224,15 @@
     <details>
       <summary>要多久？</summary>
       <div class="a">
-        <p>确认账单并付款后一般 <b>2-3 个工作日</b>安排出库，出库后顺丰 <b>3-5 天</b>到国内。</p>
-        <p class="note">具体以仓库排期为准，旺季会慢一些。</p>
+        <p>具体以仓库排期为准，旺季会慢一些。</p>
       </div>
     </details>
     <details>
       <summary>为什么要付两次运费？</summary>
       <div class="a">
-        <p>退国内是<b>分两段收费</b>：</p>
-        <ol>
-          <li>海外平台仓 → 香港仓</li>
-          <li>香港仓 → 内地商家仓</li>
-        </ol>
-        <p>寄香港和退内地<b>运费是一样的</b>，两种都要在平台确认账单。</p>
+        <p><b>我们只收取包裹从香港仓发出这一段的运费。</b></p>
+        <p>在此之前你付的那笔（海外平台仓 → 香港仓）不是我们收取的，所以看起来像付了两次。</p>
+        <p class="note">寄香港和退内地，我们这边的运费是一样的，两种都要在平台确认账单。</p>
       </div>
     </details>
     <details>
