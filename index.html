@@ -118,7 +118,16 @@
   body.searching .pick,body.searching .keyrule,body.searching .syscard,body.searching .idbox{display:none}
   body.searching h2::after{opacity:.5}
   mark{background:#fff1c2;color:inherit;border-radius:2px;padding:0 1px}
-  .hl{background:#fff1d6;color:#8a4a0a;font-weight:700;border-radius:4px;padding:0 4px}
+  .hl{background:#fff1d6;color:#8a4a0a;font-weight:700;border-radius:4px;padding:0 4px;white-space:nowrap}
+  /* 风险后果：橙红加粗，不改字只改色 */
+  .warn{color:#b3391f;font-weight:700}
+  /* 关键肯定答复：蓝色加粗 */
+  .ok{color:var(--blue-dk);font-weight:700}
+  /* 后台路径：浅蓝底小块，像一串面包屑 */
+  .path{display:inline-block;background:#eef6ff;border:1px solid #d7e8fa;border-radius:7px;
+        padding:2px 9px;font-size:13.4px;color:var(--blue-dk);font-weight:600;line-height:1.85}
+  /* 地址：等宽感 + 蓝字 */
+  .addr{font-weight:700;color:var(--blue-dk);letter-spacing:-.01em}
   body.searching header{display:none}
   .qresults{padding-top:6px}
   .qresults details:last-child{margin-bottom:0}
@@ -152,7 +161,7 @@
                      inset 0 1px 0 rgba(255,255,255,.95)}
   details[open]{border-color:rgba(21,96,176,.22);border-left-color:var(--blue)}
   summary{cursor:pointer;padding:14px 38px 14px 15px;font-size:15.2px;font-weight:600;
-          position:relative;list-style:none;line-height:1.6;color:var(--ink)}
+          position:relative;list-style:none;line-height:1.6;color:var(--ink);text-wrap:pretty}
   summary::-webkit-details-marker{display:none}
   summary::after{content:"";position:absolute;right:15px;top:50%;width:8px;height:8px;
                  border-right:2px solid #b6c6d6;border-bottom:2px solid #b6c6d6;
@@ -167,7 +176,8 @@
            padding:8px 11px;border-radius:0 6px 6px 0;margin:9px 0 0}
   .a ol,.a ul{margin:6px 0 9px;padding-left:20px}
   .a li{margin:3px 0}
-  .a a{color:var(--blue-dk);text-decoration:underline;text-underline-offset:2px;text-decoration-thickness:1px}
+  .a a{color:var(--blue-dk);text-decoration:underline;text-underline-offset:2px;text-decoration-thickness:1px;
+       word-break:break-all;overflow-wrap:anywhere}
 
 
 
@@ -316,13 +326,13 @@
     <details>
       <summary>系统登录邮箱一定是平台店铺注册邮箱吗？</summary>
       <div class="a">
-        <p>不需要。邮箱只要能正常接收验证码即可，方便您后续登录操作系统就行，无需与店铺注册邮箱一致。</p>
+        <p><span class="ok">不需要。</span>邮箱只要能正常接收验证码即可，方便您后续登录操作系统就行，无需与店铺注册邮箱一致。</p>
       </div>
     </details>
     <details>
       <summary>一个账号可以绑定多个店铺吗？</summary>
       <div class="a">
-        <p>可以。邮箱即为一个账号，一个账号支持绑定多个店铺。但是一个店铺只能绑定一个邮箱，不能绑定多个邮箱。</p>
+        <p><span class="ok">可以。</span>邮箱即为一个账号，一个账号支持绑定多个店铺。但是一个店铺只能绑定一个邮箱，不能绑定多个邮箱。</p>
       </div>
     </details>
   </section>
@@ -384,7 +394,7 @@
     <details>
       <summary>清关失败被退回中国香港仓的包裹怎么办？可以二次寄出吗？</summary>
       <div class="a">
-        <p>清关失败退回仓库的包裹，按常规流程需作销毁处理；同时支持您到仓自提，或安排快递上门取件。</p>
+        <p>清关失败退回仓库的包裹，<span class="warn">按常规流程需作销毁处理</span>；同时支持您到仓自提，或安排快递上门取件。</p>
         <p>如需二次寄出，需再次支付运费（费用与首次寄出相同），且存在再次清关失败的风险。如条件允许，建议您优先选择自提。</p>
       </div>
     </details>
@@ -397,7 +407,7 @@
     <details>
       <summary>已支付运费，为什么包裹没有退回国内、仍然清关失败？</summary>
       <div class="a">
-        <p>清关需遵循国家相关法规，结果由海关最终判定，并非我司所能控制，因此确实无法保证百分百清关成功，敬请理解。</p>
+        <p>清关需遵循国家相关法规，结果由海关最终判定，并非我司所能控制，因此<span class="warn">确实无法保证百分百清关成功</span>，敬请理解。</p>
       </div>
     </details>
     <details>
@@ -409,7 +419,7 @@
     <details>
       <summary>清关失败退回的包裹可暂存多久？</summary>
       <div class="a">
-        <p>包裹退回仓库暂存时效为 14 个自然日，超时未收到明确指令的包裹将作销毁处理。因仓库包裹数量较多，建议您尽早提供指令，避免误操作。</p>
+        <p>包裹退回仓库暂存时效为 <span class="hl">14 个自然日</span>，<span class="warn">超时未收到明确指令的包裹将作销毁处理</span>。因仓库包裹数量较多，建议您尽早提供指令，避免误操作。</p>
       </div>
     </details>
   </section>
@@ -420,14 +430,14 @@
     <details>
       <summary>包裹支持自提吗？</summary>
       <div class="a">
-        <p>支持的。您可登录【香港乐链本地退／海外退内地客户服务中心系统】：<a href="https://hkcs.glolinker.com/" target="_blank" rel="noopener">https://hkcs.glolinker.com/</a> ，进入系统首页的「订单管理」，自主下达处理指令：退回内地／退回中国香港／销毁／自提。</p>
+        <p><span class="ok">支持的。</span>您可登录【香港乐链本地退／海外退内地客户服务中心系统】：<a href="https://hkcs.glolinker.com/" target="_blank" rel="noopener">https://hkcs.glolinker.com/</a> ，进入系统首页的「订单管理」，自主下达处理指令：退回内地／退回中国香港／销毁／自提。</p>
         <p>具体操作可参考系统首页提供的操作手册及操作视频。</p>
       </div>
     </details>
     <details>
       <summary>乐链中国香港仓的地址和提货时间？</summary>
       <div class="a">
-        <p>【本地退海外退内地】自提仓库地址：中国香港新界元朗流浮山廈村屏廈路 DD125, LOT 136, 261, 265</p>
+        <p>【本地退海外退内地】自提仓库地址：<span class="addr">中国香港新界元朗流浮山厦村屏厦路 DD125, LOT 136, 261, 265</span></p>
         <p>【本地退海外退内地】提货时间：周一至周五 9:00–12:00、13:30–17:00</p>
         <p>注：此仓库地址仅供本地退／海外退内地业务的商家到仓自提使用。如涉及不可达等其他场景需要填写我司仓库地址，请联系客服咨询。</p>
       </div>
@@ -441,7 +451,7 @@
     <details>
       <summary>自提和销毁收费吗？</summary>
       <div class="a">
-        <p>目前不收费。后续如有收费标准变动，我们会提前通知。</p>
+        <p><span class="ok">目前不收费。</span>后续如有收费标准变动，我们会提前通知。</p>
       </div>
     </details>
   </section>
@@ -460,14 +470,14 @@
       <div class="a">
         <p>当前退国内分两段收费：</p>
         <p>1. 海外平台仓 → 中国香港仓</p>
-        <p>2. 中国香港仓 → 内地商家仓（乐链只负责此段链路）</p>
+        <p>2. 中国香港仓 → 内地商家仓（<span class="ok">乐链只负责此段链路</span>）</p>
         <p>具体参考平台公告SOP：<a href="https://www.yuque.com/emgc15/savmg6/nyx9wsfdex1nazt5" target="_blank" rel="noopener">https://www.yuque.com/emgc15/savmg6/nyx9wsfdex1nazt5</a></p>
       </div>
     </details>
     <details>
       <summary>寄中国香港和退大陆的运费一样吗？</summary>
       <div class="a">
-        <p>一样，均需在平台确认账单后按标准计费。</p>
+        <p><span class="ok">一样</span>，均需在平台确认账单后按标准计费。</p>
       </div>
     </details>
   </section>
@@ -478,26 +488,26 @@
     <details>
       <summary>账单在哪里确认？</summary>
       <div class="a">
-        <p>确认路径：商家后台 → 资金 → 资金管理 → 其他服务 → 待确认账单。</p>
+        <p>确认路径：<span class="path">商家后台 → 资金 → 资金管理 → 其他服务 → 待确认账单</span></p>
         <p>具体参考平台公告SOP：<a href="https://www.yuque.com/emgc15/savmg6/nyx9wsfdex1nazt5" target="_blank" rel="noopener">https://www.yuque.com/emgc15/savmg6/nyx9wsfdex1nazt5</a></p>
       </div>
     </details>
     <details>
       <summary>拒绝账单后包裹怎么处理？</summary>
       <div class="a">
-        <p>若选择自提／销毁，请先在我司系统提交对应指令，再到店铺后台拒绝账单。如逾期未提交指令且已拒绝账单，包裹将作销毁处理。</p>
+        <p>若选择自提／销毁，请先在我司系统提交对应指令，再到店铺后台拒绝账单。如逾期未提交指令且已拒绝账单，<span class="warn">包裹将作销毁处理</span>。</p>
       </div>
     </details>
     <details>
       <summary>拒绝账单会影响其它包裹退回内地吗？</summary>
       <div class="a">
-        <p>不会，目前支持按单个包裹独立处置，拒绝某一笔账单不影响其他包裹正常退回。如后续规则有变动，我们会提前通知。</p>
+        <p><span class="ok">不会</span>，目前支持按单个包裹独立处置，拒绝某一笔账单不影响其他包裹正常退回。如后续规则有变动，我们会提前通知。</p>
       </div>
     </details>
     <details>
       <summary>拒绝账单后包裹可暂存多久？</summary>
       <div class="a">
-        <p>拒绝账单的包裹暂存时效为 14 个自然日。如包裹有其他处理指令，请在拒绝账单之日起 14 个自然日内告知我司；逾期未处理，包裹将作销毁处理，建议您尽早安排。</p>
+        <p>拒绝账单的包裹暂存时效为 <span class="hl">14 个自然日</span>。如包裹有其他处理指令，请在拒绝账单之日起 14 个自然日内告知我司；逾期未处理，<span class="warn">包裹将作销毁处理</span>，建议您尽早安排。</p>
       </div>
     </details>
   </section>
