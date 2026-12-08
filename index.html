@@ -88,19 +88,21 @@
 
   /* 顶部吸附条：搜索框 + 分类导航 */
   .stickybar{position:sticky;top:0;z-index:9;
-             background:rgba(246,249,253,.96);border-bottom:1px solid rgba(20,45,75,.06);
-             box-shadow:0 1px 0 rgba(255,255,255,.8);
-             padding:9px 0 10px;margin:0 -16px 4px}
+             background:rgba(242,246,251,.97);border-bottom:1px solid rgba(20,45,75,.08);
+             box-shadow:0 6px 16px -12px rgba(20,45,75,.45);
+             padding:9px 0 8px;margin:0 -16px 0}
+  /* 分类：4 列两行，全部可见，不用横向滑动 */
+  .chips{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;padding:10px 16px 2px;margin:0 -16px}
   /* 只在桌面/大屏开真模糊：手机端滚动时重算模糊是最耗性能的一项 */
   @media (hover:hover) and (min-width:900px){
     .stickybar{background:rgba(246,249,253,.62);
                -webkit-backdrop-filter:blur(18px) saturate(1.6);
                backdrop-filter:blur(18px) saturate(1.6)}
   }
-  .searchbox{display:none;align-items:center;gap:8px;margin:0 16px 8px;
-             background:rgba(255,255,255,.94);border:1px solid rgba(255,255,255,.95);
+  .searchbox{display:none;align-items:center;gap:8px;margin:0 16px 10px;
+             background:rgba(255,255,255,.96);border:1px solid rgba(21,96,176,.16);
              border-radius:12px;padding:0 12px;height:42px;
-             box-shadow:0 1px 2px rgba(20,45,75,.05),inset 0 1px 0 rgba(255,255,255,.95)}
+             box-shadow:0 1px 2px rgba(20,45,75,.06),inset 0 1px 0 rgba(255,255,255,1)}
   body.hasjs .searchbox{display:flex}
   .searchbox:focus-within{border-color:var(--blue);box-shadow:0 0 0 3px rgba(21,96,176,.10)}
   .searchbox svg{flex:0 0 16px;width:16px;height:16px;stroke:#8aa0b6}
@@ -129,10 +131,11 @@
   .qempty .tags span{font-size:12.6px;color:var(--ink-3)}
   .qempty .tags button{font:inherit;font-size:13px;color:var(--blue-dk);background:var(--blue-lt);
                        border:1px solid #cfe3fa;border-radius:999px;padding:4px 12px;cursor:pointer}
-  .chips{display:flex;gap:7px;overflow-x:auto;padding:0 16px;scrollbar-width:none}
-  .chips::-webkit-scrollbar{display:none}
-  .chip{flex:0 0 auto;font-size:13px;color:var(--ink-2);background:#fff;border:1px solid var(--line);
-        border-radius:999px;padding:5px 12px;text-decoration:none;white-space:nowrap}
+
+  .chip{font-size:12.6px;color:var(--ink-2);background:#fff;border:1px solid var(--line);
+        border-radius:9px;padding:6px 4px;text-decoration:none;white-space:nowrap;
+        text-align:center;overflow:hidden;text-overflow:ellipsis;
+        box-shadow:0 1px 1px rgba(20,45,75,.03)}
   .chip:active{background:var(--blue-lt);border-color:#bcd8f5;color:var(--blue-dk)}
 
   section{margin:26px 0;scroll-margin-top:58px}
@@ -236,16 +239,16 @@
       <button class="qclear" id="qclear" type="button" aria-label="清除" hidden>×</button>
     </div>
     <div class="qmeta"><span id="qcount"></span></div>
-    <div class="chips">
-      <a class="chip" href="#s1">业务与链路</a>
-      <a class="chip" href="#s2">账号与登录</a>
-      <a class="chip" href="#s3">信息查询</a>
-      <a class="chip" href="#s4">退运与处理</a>
-      <a class="chip" href="#s5">清关与异常</a>
-      <a class="chip" href="#s6">自提与仓库</a>
-      <a class="chip" href="#s7">运费与关税</a>
-      <a class="chip" href="#s8">账单处理</a>
-    </div>
+  </div>
+  <div class="chips">
+    <a class="chip" href="#s1">业务与链路</a>
+    <a class="chip" href="#s2">账号与登录</a>
+    <a class="chip" href="#s3">信息查询</a>
+    <a class="chip" href="#s4">退运与处理</a>
+    <a class="chip" href="#s5">清关与异常</a>
+    <a class="chip" href="#s6">自提与仓库</a>
+    <a class="chip" href="#s7">运费与关税</a>
+    <a class="chip" href="#s8">账单处理</a>
   </div>
 
   <div class="qresults" id="qresults" hidden></div>
