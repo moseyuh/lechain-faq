@@ -53,10 +53,15 @@
   .syscard .btn:active{background:var(--blue-dk)}
   .syscard .meta{font-size:12.6px;color:var(--ink-3);margin:10px 0 0;text-align:center}
 
-  .idbox{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 15px;margin:0 0 16px}
-  .idbox p{margin:0;font-size:13.6px;color:var(--ink-2);line-height:2}
-  .code{font-family:Consolas,Menlo,monospace;font-size:12.2px;background:var(--blue-lt);color:var(--blue-dk);
-        border:1px solid #cfe3fa;border-radius:4px;padding:1px 5px;font-weight:700}
+  .idbox{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px;
+         margin:0 0 16px;display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+  .idbox .idrow{display:flex;flex-direction:column;gap:3px;padding:2px 0 2px 10px;
+                border-left:2px solid #dfeaf7}
+  .idbox .idrow:first-child{border-left-color:#cfe3fa}
+  .idbox .idrow b{font-family:Consolas,Menlo,monospace;font-size:12px;font-weight:700;
+                  color:var(--blue-dk);background:var(--blue-lt);border-radius:4px;
+                  padding:0 5px;align-self:flex-start}
+  .idbox .idrow span{font-size:12.4px;color:var(--ink-3);line-height:1.5}
 
   /* 顶部吸附条：搜索框 + 分类导航 */
   .stickybar{position:sticky;top:0;z-index:9;background:var(--bg);border-bottom:1px solid var(--line);
@@ -78,6 +83,7 @@
   body.searching .pick,body.searching .keyrule,body.searching .syscard,body.searching .idbox{display:none}
   body.searching h2::after{opacity:.5}
   mark{background:#fff1c2;color:inherit;border-radius:2px;padding:0 1px}
+  .hl{background:#fff1d6;color:#8a4a0a;font-weight:700;border-radius:4px;padding:0 4px}
   body.searching header{display:none}
   .qresults{padding-top:6px}
   .qresults details:last-child{margin-bottom:0}
@@ -95,12 +101,15 @@
   .chip:active{background:var(--blue-lt);border-color:#bcd8f5;color:var(--blue-dk)}
 
   section{margin:26px 0;scroll-margin-top:58px}
-  h2{font-size:17px;margin:0 0 12px;display:flex;align-items:center;gap:9px;font-weight:700;color:var(--ink)}
-  h2 .num{font-size:12px;font-weight:800;letter-spacing:.1em;color:var(--orange);padding-top:1px}
-  h2::after{content:"";flex:1;height:1px;background:var(--line);margin-left:2px}
+  h2{font-size:17px;margin:0 0 12px;display:flex;align-items:center;gap:10px;font-weight:700;color:var(--ink)}
+  h2 .ico{width:27px;height:27px;border-radius:8px;background:var(--orange-lt);border:1px solid #fbd9b6;
+          display:flex;align-items:center;justify-content:center;flex:0 0 27px}
+  h2 .ico svg{width:15px;height:15px;fill:none;stroke:var(--orange-dk);stroke-width:1.9;
+              stroke-linecap:round;stroke-linejoin:round}
+  h2::after{content:"";flex:1;height:1px;background:var(--line);margin-left:6px}
 
-  details{background:var(--card);border:1px solid var(--line);border-radius:12px;margin-bottom:8px;overflow:hidden}
-  details[open]{border-color:#c9dff6}
+  details{background:var(--card);border:1px solid var(--line);border-left:3px solid transparent;border-radius:12px;margin-bottom:9px;overflow:hidden}
+  details[open]{border-color:#c9dff6;border-left-color:var(--blue)}
   summary{cursor:pointer;padding:14px 38px 14px 15px;font-size:15.2px;font-weight:600;
           position:relative;list-style:none;line-height:1.6;color:var(--ink)}
   summary::-webkit-details-marker{display:none}
@@ -117,7 +126,7 @@
            padding:8px 11px;border-radius:0 6px 6px 0;margin:9px 0 0}
   .a ol,.a ul{margin:6px 0 9px;padding-left:20px}
   .a li{margin:3px 0}
-  .a a{color:var(--blue-dk)}
+  .a a{color:var(--blue-dk);text-decoration:underline;text-underline-offset:2px;text-decoration-thickness:1px}
 
   .keyrule{background:var(--orange-lt);border:1px solid #fbd9b6;border-left:4px solid var(--orange);
            border-radius:10px;padding:12px 14px;font-size:14.2px;color:#8a4a0a;margin:0 0 10px;line-height:1.8}
@@ -165,13 +174,15 @@
   <div class="syscard">
     <div class="hd"><span class="tag">先看这里</span></div>
     <h3 class="sysname">查件、下单都能自己办</h3>
-    <p>登录后能看到<b>本店铺全部在仓包裹</b>，也能直接下指令：<b>退回国内／退回香港／销毁／自提</b>。</p>
+    <p>登录后能看到<b>本店铺全部在仓包裹</b>，也能自己<span class="nw">下指令</span>：<b>退回国内／退回香港／销毁／自提</b>。</p>
     <a class="btn" href="https://hkcs.glolinker.com/" target="_blank" rel="noopener">香港乐链本地退海外退内地客户服务中心</a>
     <p class="meta">hkcs.glolinker.com<br>邮箱验证码登录 · 一个账号可绑多个店铺</p>
   </div>
 
   <div class="idbox">
-    <p><span class="code">AP</span> 出库单号　·　<span class="code">LL</span> 退运单号　·　<span class="code">SF</span> 顺丰出库单号</p>
+    <div class="idrow"><b>AP</b><span>出库单号</span></div>
+    <div class="idrow"><b>LL</b><span>退运单号</span></div>
+    <div class="idrow"><b>SF</b><span>顺丰出库单号</span></div>
   </div>
 
   <div class="stickybar">
@@ -213,7 +224,7 @@
 
   <!-- 01 链路了解 -->
   <section id="s1">
-    <h2><span class="num">01</span>链路了解</h2>
+    <h2><span class="ico"><svg viewBox="0 0 24 24"><circle cx="5.5" cy="12" r="2.2"/><circle cx="18.5" cy="12" r="2.2"/><path d="M7.7 12h8.6"/></svg></span>链路了解</h2>
     <details open>
       <summary>关于这条链路（顺丰退内地），在哪里可以了解？</summary>
       <div class="a">
@@ -225,7 +236,7 @@
 
   <!-- 02 账号与系统操作 -->
   <section id="s2">
-    <h2><span class="num">02</span>账号与系统操作</h2>
+    <h2><span class="ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="8.2" r="3.4"/><path d="M5.5 19.6c0-3.6 2.9-6.1 6.5-6.1s6.5 2.5 6.5 6.1"/></svg></span>账号与系统操作</h2>
     <details>
       <summary>登录邮箱一定要用店铺注册邮箱吗？</summary>
       <div class="a">
@@ -274,7 +285,7 @@
 
   <!-- 03 清关与异常处理 -->
   <section id="s3">
-    <h2><span class="num">03</span>清关与异常处理</h2>
+    <h2><span class="ico"><svg viewBox="0 0 24 24"><path d="M12 3.6 19 6.2v5.4c0 4.3-3 7.6-7 9-4-1.4-7-4.7-7-9V6.2l7-2.6Z"/><path d="M12 9.2v3.6"/><path d="M12 15.9h.01"/></svg></span>清关与异常处理</h2>
     <details>
       <summary>清关失败被退回香港仓的包裹怎么办？可以二次寄出吗？</summary>
       <div class="a">
@@ -309,7 +320,7 @@
 
   <!-- 04 自提与仓库服务 -->
   <section id="s4">
-    <h2><span class="num">04</span>自提与仓库服务</h2>
+    <h2><span class="ico"><svg viewBox="0 0 24 24"><path d="M4.2 8.4 12 4l7.8 4.4v7.2L12 20l-7.8-4.4V8.4Z"/><path d="M4.2 8.4 12 12.8l7.8-4.4"/><path d="M12 12.8V20"/></svg></span>自提与仓库服务</h2>
     <details>
       <summary>包裹支持自提吗？</summary>
       <div class="a">
@@ -346,7 +357,7 @@
 
   <!-- 05 运费与账单 -->
   <section id="s5">
-    <h2><span class="num">05</span>运费与账单</h2>
+    <h2><span class="ico"><svg viewBox="0 0 24 24"><path d="M6.2 3.8h11.6v16.4l-2.9-1.9-2.9 1.9-2.9-1.9-2.9 1.9V3.8Z"/><path d="M9.2 8.4h5.6"/><path d="M9.2 12.2h5.6"/></svg></span>运费与账单</h2>
     <details>
       <summary>包裹签收后为什么还要付运费（税金）？</summary>
       <div class="a">
@@ -381,19 +392,19 @@
       <summary>拒绝账单后包裹怎么处理？能放多久？</summary>
       <div class="a">
         <p><b>想自提或销毁</b>：<b>先在我方系统提交对应指令，再到店铺后台点「拒绝」</b>。顺序反了容易漏。</p>
-        <p><b>拒绝之后</b>：请在<b>拒绝之日起 14 个自然日内</b>下达处理指令（自提／销毁）；逾期未给指令的，包裹将作<b>销毁</b>处理。</p>
-        <p class="note">拒绝账单后包裹暂存时效为 14 个自然日，建议尽早安排。</p>
+        <p><b>拒绝之后</b>：请在<b>拒绝之日起 <span class="hl">14 个自然日</span>内</b>下达处理指令（自提／销毁）；逾期未给指令的，包裹将作<b>销毁</b>处理。</p>
+        <p class="note">拒绝账单后包裹暂存时效为 <span class="hl">14 个自然日</span>，建议尽早安排。</p>
       </div>
     </details>
   </section>
 
   <!-- 06 退运与仓储时效 -->
   <section id="s6">
-    <h2><span class="num">06</span>退运与仓储时效</h2>
+    <h2><span class="ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 7.6V12l2.9 2"/></svg></span>退运与仓储时效</h2>
     <details>
       <summary>清关失败退回的包裹可暂存多久？</summary>
       <div class="a">
-        <p>包裹到达仓库后，暂存时效为 <b>14 个自然日</b>。超时未收到明确指令的包裹将作<b>销毁</b>处理。</p>
+        <p>包裹到达仓库后，暂存时效为 <span class="hl">14 个自然日</span>。超时未收到明确指令的包裹将作<b>销毁</b>处理。</p>
         <p class="note">仓库包裹数量较多，建议尽早提供指令，避免误操作。</p>
       </div>
     </details>
@@ -408,7 +419,7 @@
 
   <!-- 07 包裹区分 -->
   <section id="s7">
-    <h2><span class="num">07</span>包裹区分</h2>
+    <h2><span class="ico"><svg viewBox="0 0 24 24"><path d="M3.8 12.4 12 4.2h7.8v7.8L11.4 20.4 3.8 12.4Z"/><circle cx="15.6" cy="8.4" r="1.3"/></svg></span>包裹区分</h2>
     <details>
       <summary>怎么区分是不可达包裹还是消退包裹？</summary>
       <div class="a">
