@@ -58,8 +58,36 @@
   .code{font-family:Consolas,Menlo,monospace;font-size:12.2px;background:var(--blue-lt);color:var(--blue-dk);
         border:1px solid #cfe3fa;border-radius:4px;padding:1px 5px;font-weight:700}
 
-  nav{position:sticky;top:0;z-index:9;background:var(--bg);border-bottom:1px solid var(--line);
-      padding:9px 0 10px;margin:0 -16px 4px}
+  /* 顶部吸附条：搜索框 + 分类导航 */
+  .stickybar{position:sticky;top:0;z-index:9;background:var(--bg);border-bottom:1px solid var(--line);
+             padding:9px 0 10px;margin:0 -16px 4px}
+  .searchbox{display:none;align-items:center;gap:8px;margin:0 16px 8px;background:#fff;
+             border:1px solid #cfe0f2;border-radius:11px;padding:0 12px;height:42px}
+  body.hasjs .searchbox{display:flex}
+  .searchbox:focus-within{border-color:var(--blue);box-shadow:0 0 0 3px rgba(21,96,176,.10)}
+  .searchbox svg{flex:0 0 16px;width:16px;height:16px;stroke:#8aa0b6}
+  .searchbox input{flex:1;border:0;outline:0;background:transparent;font-size:14.6px;color:var(--ink);
+                   font-family:inherit;min-width:0;height:40px}
+  .searchbox input::-webkit-search-cancel-button{display:none}
+  .searchbox input::placeholder{color:#9aabbd}
+  .qclear{flex:0 0 auto;width:22px;height:22px;border:0;border-radius:50%;background:#e8eef6;
+          color:#6b7c8f;font-size:15px;line-height:1;cursor:pointer;padding:0}
+  .qmeta{display:none;margin:0 16px 6px;font-size:12.6px;color:var(--ink-3)}
+  body.searching .qmeta{display:block}
+  body.searching .chips{display:none}
+  body.searching .pick,body.searching .keyrule,body.searching .syscard,body.searching .idbox{display:none}
+  body.searching h2::after{opacity:.5}
+  mark{background:#fff1c2;color:inherit;border-radius:2px;padding:0 1px}
+  body.searching header{display:none}
+  .qresults{padding-top:6px}
+  .qresults details:last-child{margin-bottom:0}
+  .qempty{margin:18px 0;background:#fff;border:1px solid var(--line);border-radius:12px;padding:18px 16px}
+  .qempty .t{font-size:15.5px;font-weight:700;margin:0 0 6px}
+  .qempty p{margin:0;font-size:14px;color:var(--ink-2);line-height:1.8}
+  .qempty .tags{margin-top:12px;display:flex;flex-wrap:wrap;gap:7px;align-items:center}
+  .qempty .tags span{font-size:12.6px;color:var(--ink-3)}
+  .qempty .tags button{font:inherit;font-size:13px;color:var(--blue-dk);background:var(--blue-lt);
+                       border:1px solid #cfe3fa;border-radius:999px;padding:4px 12px;cursor:pointer}
   .chips{display:flex;gap:7px;overflow-x:auto;padding:0 16px;scrollbar-width:none}
   .chips::-webkit-scrollbar{display:none}
   .chip{flex:0 0 auto;font-size:13px;color:var(--ink-2);background:#fff;border:1px solid var(--line);
@@ -146,7 +174,16 @@
     <p><span class="code">AP</span> 出库单号　·　<span class="code">LL</span> 退运单号　·　<span class="code">SF</span> 顺丰出库单号</p>
   </div>
 
-  <nav>
+  <div class="stickybar">
+    <div class="searchbox">
+      <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round">
+        <circle cx="11" cy="11" r="7"></circle><path d="M16.5 16.5 21 21"></path>
+      </svg>
+      <input id="q" type="search" inputmode="search" autocomplete="off" autocapitalize="off"
+             spellcheck="false" placeholder="搜一下：运费、自提、销毁、清关…">
+      <button class="qclear" id="qclear" type="button" aria-label="清除" hidden>×</button>
+    </div>
+    <div class="qmeta"><span id="qcount"></span></div>
     <div class="chips">
       <a class="chip" href="#s1">链路了解</a>
       <a class="chip" href="#s2">账号与系统</a>
@@ -156,7 +193,23 @@
       <a class="chip" href="#s6">退运与时效</a>
       <a class="chip" href="#s7">包裹区分</a>
     </div>
-  </nav>
+  </div>
+
+  <div class="qresults" id="qresults" hidden></div>
+
+  <div class="qempty" id="qempty" hidden>
+    <p class="t">没找到相关的问题</p>
+    <p>换个词试试，或者直接问客服：把单号和你遇到的问题发到钉钉，客服回你。</p>
+    <p class="tags"><span>试试：</span>
+      <button type="button" data-q="运费">运费</button>
+      <button type="button" data-q="账单">账单</button>
+      <button type="button" data-q="自提">自提</button>
+      <button type="button" data-q="销毁">销毁</button>
+      <button type="button" data-q="清关">清关</button>
+      <button type="button" data-q="地址">改地址</button>
+      <button type="button" data-q="单号">单号</button>
+    </p>
+  </div>
 
   <!-- 01 链路了解 -->
   <section id="s1">
@@ -376,5 +429,142 @@
   </footer>
 </div>
 
+<script>
+(function () {
+  var input = document.getElementById('q');
+  if (!input) return;
+  document.body.classList.add('hasjs');
+
+  var items    = [].slice.call(document.querySelectorAll('.wrap details'));
+  var sections = [].slice.call(document.querySelectorAll('.wrap section'));
+  var results  = document.getElementById('qresults');
+  var countEl  = document.getElementById('qcount');
+  var emptyEl  = document.getElementById('qempty');
+  var clearBtn = document.getElementById('qclear');
+
+  function norm(t) { return (t || '').toLowerCase().replace(/\s+/g, ''); }
+
+  var snap   = items.map(function (d) { return d.innerHTML; });
+  var titleC = items.map(function (d) { var h = d.querySelector('summary'); return norm(h ? h.textContent : ''); });
+  var bodyC  = items.map(function (d) { var a = d.querySelector('.a');      return norm(a ? a.textContent : ''); });
+
+  items.forEach(function (d) {
+    d._home = d.parentNode;
+    d._next = d.nextElementSibling;
+  });
+
+  function restoreHTML() {
+    for (var i = 0; i < items.length; i++) items[i].innerHTML = snap[i];
+  }
+
+  function highlight(el, words) {
+    var walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT, null, false);
+    var nodes = [], n;
+    while ((n = walker.nextNode())) nodes.push(n);
+    nodes.forEach(function (tn) {
+      var txt = tn.nodeValue, hit = false, marked = txt;
+      words.forEach(function (w) {
+        if (!w) return;
+        var re = new RegExp(w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'gi');
+        if (re.test(marked)) { hit = true; marked = marked.replace(re, '\u0001$&\u0002'); }
+      });
+      if (!hit) return;
+      var frag = document.createDocumentFragment();
+      marked.split(/(\u0001[^\u0002]*\u0002)/).forEach(function (seg) {
+        if (seg.charAt(0) === '\u0001') {
+          var m = document.createElement('mark');
+          m.textContent = seg.slice(1, -1);
+          frag.appendChild(m);
+        } else if (seg) {
+          frag.appendChild(document.createTextNode(seg));
+        }
+      });
+      tn.parentNode.replaceChild(frag, tn);
+    });
+  }
+
+  function hideResults() {
+    items.forEach(function (d) {
+      var home = d._home;
+      if (!home) return;
+      if (d._next && d._next.parentNode === home) home.insertBefore(d, d._next);
+      else home.appendChild(d);
+    });
+    results.hidden = true;
+    results.innerHTML = '';
+    sections.forEach(function (sec) { sec.style.display = ''; });
+  }
+
+  function reset() {
+    restoreHTML();
+    hideResults();
+    document.body.classList.remove('searching');
+    countEl.textContent = '';
+    emptyEl.hidden = true;
+    clearBtn.hidden = true;
+  }
+
+  function run() {
+    var raw = input.value.trim();
+    var q = norm(raw);
+    restoreHTML();
+
+    if (!q) { reset(); return; }
+
+    var parts = raw.split(/\s+/).map(norm).filter(function (x) { return x; });
+
+    var hits = [];
+    items.forEach(function (d, i) {
+      var inTitle = titleC[i].indexOf(q) > -1 || parts.some(function (p) { return titleC[i].indexOf(p) > -1; });
+      var inBody  = bodyC[i].indexOf(q) > -1  || parts.some(function (p) { return bodyC[i].indexOf(p) > -1; });
+      if (inTitle || inBody) hits.push({ i: i, s: (inTitle ? 2 : 0) + (inBody ? 1 : 0) });
+    });
+
+    if (!hits.length) {
+      hideResults();
+      sections.forEach(function (sec) { sec.style.display = 'none'; });
+      document.body.classList.add('searching');
+      countEl.textContent = '';
+      emptyEl.hidden = false;
+      clearBtn.hidden = false;
+      return;
+    }
+
+    hits.sort(function (a, b) { return b.s - a.s || a.i - b.i; });
+
+    sections.forEach(function (sec) { sec.style.display = 'none'; });
+    results.hidden = false;
+    results.innerHTML = '';
+    hits.forEach(function (h) {
+      var d = items[h.i];
+      results.appendChild(d);
+      d.open = true;
+    });
+
+    document.body.classList.add('searching');
+    emptyEl.hidden = true;
+    if (q.length >= 2) {
+      hits.forEach(function (h) { highlight(items[h.i], parts.length > 1 ? parts : [raw]); });
+    }
+    countEl.textContent = '找到 ' + hits.length + ' 条 · 标题命中在前';
+    clearBtn.hidden = false;
+  }
+
+  var composing = false;
+  input.addEventListener('compositionstart', function () { composing = true; });
+  input.addEventListener('compositionend', function () { composing = false; run(); });
+  input.addEventListener('input', function () { if (!composing) run(); });
+  input.addEventListener('keydown', function (e) { if (e.key === 'Escape') { input.value = ''; reset(); } });
+  clearBtn.addEventListener('click', function () { input.value = ''; reset(); input.focus(); });
+
+  Array.prototype.forEach.call(document.querySelectorAll('.qempty button[data-q]'), function (b) {
+    b.addEventListener('click', function () {
+      input.value = b.getAttribute('data-q');
+      run();
+      window.scrollTo(0, 0);
+    });
+  });
+})();
+</script>
 </body>
 </html>
